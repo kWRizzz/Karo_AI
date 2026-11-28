@@ -40,4 +40,14 @@ public class GlobalExceptionHandler {
             .status(HttpStatus.UNAUTHORIZED)
             .body(Map.of("Message",ex.getMessage()));
     }
+
+    @ExceptionHandler (ResourceNotFoundException.class)
+    public ResponseEntity <Map<String,String>> handleNotFound(
+        ResourceNotFoundException ex
+    ){
+        return ResponseEntity
+            .status(HttpStatus.NOT_FOUND)
+            .body(Map("message"),ex.getMessage());
+    }       
+
 }
