@@ -47,7 +47,7 @@ public class GlobalExceptionHandler {
     ){
         return ResponseEntity
             .status(HttpStatus.NOT_FOUND)
-            .body(Map("message"),ex.getMessage());
+            .body(Map.of(("message"),ex.getMessage()));
     }       
 
 }

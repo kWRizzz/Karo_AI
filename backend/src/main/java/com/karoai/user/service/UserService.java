@@ -5,8 +5,10 @@ import java.util.Locale;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import com.karoai.exception.ResourceNotFoundException;
 import com.karoai.user.dto.RegisterRequest;
 import com.karoai.user.dto.RegisterResponse;
+import com.karoai.user.dto.UserProfileResponse;
 import com.karoai.user.entity.User;
 import com.karoai.user.repository.UserRepository;
 
@@ -52,5 +54,13 @@ public class UserService {
             userSave.getCreatedAt()
         );
 
+    }
+
+    @Transactional (readOnly= true)
+    public UserProfileResponse getProfile(Long userId){
+        User user= userRepository.findById(userId)
+            .orElseThrow(
+                new ResourceNotFoundException("User msg")
+            );
     }
 }
