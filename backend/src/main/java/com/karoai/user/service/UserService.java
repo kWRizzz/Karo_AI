@@ -56,11 +56,11 @@ public class UserService {
 
     }
 
-    @Transactional (readOnly= true)
-    public UserProfileResponse getProfile(Long userId){
-        User user= userRepository.findById(userId)
-            .orElseThrow(
-                new ResourceNotFoundException("User msg")
-            );
-    }
+    // @Transactional (readOnly= true)
+    // public UserProfileResponse getProfile(Long userId){
+    //     User user= userRepository.findById(userId)
+    //         .orElseThrow(
+    //             new ResourceNotFoundException("User msg")
+    //         );
+    // }
 }
