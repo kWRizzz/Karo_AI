@@ -12,9 +12,6 @@ import com.karoai.user.dto.UpdateProfileRequest;
 import com.karoai.user.dto.UserProfileResponse;
 import com.karoai.user.entity.User;
 import com.karoai.user.repository.UserRepository;
-import com.karoai.user.dto.UserProfileResponse;
-import com.karoai.user.dto.UpdateProfileRequest;
-import com.karoai.exception.ResourceNotFoundException;
 import jakarta.transaction.Transactional;
 
 @Service
