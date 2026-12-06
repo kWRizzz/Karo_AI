@@ -1,89 +1,88 @@
 package com.karoai.task.service;
 
 import java.util.List;
-import java.util.Locale.Category;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.karoai.exception.ResourceNotFoundException;
 import com.karoai.task.dto.CategoryRequest;
 import com.karoai.task.dto.CategoryResponse;
+import com.karoai.task.entity.Category;
 import com.karoai.task.repository.CategoryRepository;
+import com.karoai.user.entity.User;
 import com.karoai.user.repository.UserRepository;
 
-import jakarta.transaction.Transactional;
-import lombok.experimental.var;
-
-
-@Service 
+@Service
 public class CategoryService {
     private final CategoryRepository categoryRepository;
     private final UserRepository userRepository;
-    
+
     public CategoryService(
         CategoryRepository categoryRepository,
         UserRepository userRepository
-    ){
-        this.userRepository= userRepository;
-        this.categoryRepository= categoryRepository;
+    ) {
+        this.userRepository = userRepository;
+        this.categoryRepository = categoryRepository;
     }
 
-    @Transactional 
-    public  CategoryResponse create(
+    @Transactional
+    public CategoryResponse create(
         Long userId,
         CategoryRequest request
-    ){
-        lombok.var user= userRepository.findById(userId)
-                            .orElseThrow(()->new ResourceNotFoundException("user not found"));
+    ) {
+        User user = userRepository.findById(userId)
+                            .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
-        if (categoryRepository.existsByNameIgnoreCaseAndUser_Id(request.name().trim(), userId)) {
-            throw new  IllegalArgumentException("Category already exist");
+        String trimmedName = request.name().trim();
+        if (categoryRepository.existsByNameIgnoreCaseAndUser_Id(trimmedName, userId)) {
+            throw new IllegalArgumentException("Category already exists");
         }
 
-        com.karoai.task.entity.Category category= new com.karoai.task.entity.Category();
+        Category category = new Category();
 
         category.setUser(user);
-        category.setName(request.name().trim());
+        category.setName(trimmedName);
         category.setColor(request.color());
 
         return map(categoryRepository.save(category));
     }
 
-    @Transactional (readOnly= true)
-    public List<CategoryResponse> getAll(Long userId){
+    @Transactional(readOnly = true)
+    public List<CategoryResponse> getAll(Long userId) {
         return categoryRepository.findAllByUser_Id(userId)
                         .stream()
                         .map(this::map)
                         .toList();
     }
 
-    @Transactional 
+    @Transactional
     public CategoryResponse update(
         Long userId,
         Long categoryId,
         CategoryRequest request
-    ){
+    ) {
         Category category = categoryRepository
-            .findByIdandUser_Id(categoryId, userId)
+            .findByIdAndUser_Id(categoryId, userId)
             .orElseThrow(() ->
                 new ResourceNotFoundException("Category not found")
             );
-        
+
+        String trimmedName = request.name().trim();
         boolean duplicate = categoryRepository
-            .existsByNameIgnoreCaseAndUser_Id(request.name().trim(), userId);
-        
-        if (duplicate && !category.name().equalsIgnoreCase(request.name().trim())) {
+            .existsByNameIgnoreCaseAndUser_Id(trimmedName, userId);
+
+        if (duplicate && !category.getName().equalsIgnoreCase(trimmedName)) {
             throw new IllegalArgumentException("Category already exists");
         }
 
-        category.name(request.name().trim());
+        category.setName(trimmedName);
         category.setColor(request.color());
-        return map(category);
+        return map(categoryRepository.save(category));
     }
 
-     @Transactional
+    @Transactional
     public void delete(Long userId, Long categoryId) {
-
         Category category = categoryRepository
             .findByIdAndUser_Id(categoryId, userId)
             .orElseThrow(() ->
@@ -101,5 +100,4 @@ public class CategoryService {
             category.getCreatedAt()
         );
     }
-
 }
