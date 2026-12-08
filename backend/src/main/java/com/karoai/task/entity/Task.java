@@ -174,5 +174,8 @@ public class Task {
         return updatedAt;
     }
     
+    public void setTitle(String title) {
+        this.title = title;
+    }
 
 }
