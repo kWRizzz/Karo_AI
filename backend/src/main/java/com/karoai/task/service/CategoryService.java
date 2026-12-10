@@ -10,6 +10,7 @@ import com.karoai.task.dto.CategoryRequest;
 import com.karoai.task.dto.CategoryResponse;
 import com.karoai.task.entity.Category;
 import com.karoai.task.repository.CategoryRepository;
+import com.karoai.task.repository.TaskRepository;
 import com.karoai.user.entity.User;
 import com.karoai.user.repository.UserRepository;
 
@@ -17,11 +18,13 @@ import com.karoai.user.repository.UserRepository;
 public class CategoryService {
     private final CategoryRepository categoryRepository;
     private final UserRepository userRepository;
-
+    private final TaskRepository taskRepository;
     public CategoryService(
+        TaskRepository taskRepository,
         CategoryRepository categoryRepository,
         UserRepository userRepository
     ) {
+        this.taskRepository= taskRepository;
         this.userRepository = userRepository;
         this.categoryRepository = categoryRepository;
     }
@@ -88,7 +91,8 @@ public class CategoryService {
             .orElseThrow(() ->
                 new ResourceNotFoundException("Category not found")
             );
-
+        
+        taskRepository.removeCategoryFromTask(userId, categoryId);
         categoryRepository.delete(category);
     }
 
