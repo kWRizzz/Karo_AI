@@ -7,7 +7,7 @@ import java.lang.annotation.*;
 
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
-@Constraint(validatedBy = TaskDatesValidator.Class)
+@Constraint(validatedBy = TaskDatesValidator.class)
 public @interface ValidTaskDates {
 
     String message() default "Deadline cannot be before start date";
