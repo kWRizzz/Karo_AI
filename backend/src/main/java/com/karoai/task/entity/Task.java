@@ -58,6 +58,16 @@ public class Task {
     @Column (nullable = false, length = 20)
     private TaskStatus status= TaskStatus.PENDING;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "recurrence_type")
+    private RecurrenceType recurrenceType;
+
+    @Column(name = "recurrence_end_date")
+    private LocalDateTime recurrenceEndDate;
+
+    @Column(name = "next_occurrence_at")
+    private LocalDateTime nextOccurrenceAt;
+
     private LocalDateTime startAt;
     private LocalDateTime deadline;
     private LocalDateTime completedAt;
